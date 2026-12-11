@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "deploy": "npm run build && rm -rf docs && cp -r dist docs && touch docs/.nojekyll"
+    "deploy": "npm run build && cd .. && rm -rf assets demos img favicon.svg icons.svg index.html robots.txt sitemap.xml && cp -r source/dist/. . && touch .nojekyll"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",

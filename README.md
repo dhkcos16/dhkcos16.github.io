@@ -12,14 +12,15 @@ https://dhkcos16.github.io
 
 ## 구성
 
-- `src/` React 사이트 소스
-- `public/demos/promo/` 가상 뷰티 브랜드 프로모션 랜딩 데모 (HTML/CSS/JS + GSAP)
-- `docs/` 빌드 결과물 (GitHub Pages가 이 폴더를 배포)
+- `source/` React 사이트 소스 (Vite 프로젝트)
+- `source/public/demos/promo/` 가상 뷰티 브랜드 프로모션 랜딩 데모 (HTML/CSS/JS + GSAP)
+- 저장소 루트: 빌드 결과물 (GitHub Pages가 그대로 배포)
 
 ## 실행
 
 ```bash
+cd source
 npm install
 npm run dev      # 개발 서버
-npm run deploy   # 빌드 후 docs/에 복사
+npm run deploy   # 빌드 후 저장소 루트에 복사
 ```
