@@ -1,0 +1,137 @@
+export type ProjectCategory = '실서비스' | '반응형'
+
+export interface Lighthouse {
+  performance: number
+  accessibility: number
+  bestPractices: number
+  seo: number
+}
+
+export interface Project {
+  id: string
+  title: string
+  summary: string
+  category: ProjectCategory
+  contribution: string
+  period: string
+  stack: string[]
+  thumbnail:
+    | { type: 'images'; images: { src: string; alt: string }[]; tone: string }
+    | { type: 'label'; label: string; caption: string; tone: string }
+  links: { demo?: string; github?: string }
+  /** 아직 제작 중인 데모 */
+  inProgress?: boolean
+  overview: string
+  points: string[]
+  troubleshooting?: { problem: string; solution: string }
+  lighthouse?: Lighthouse
+}
+
+export const categories = ['전체', '실서비스', '반응형'] as const
+export type CategoryFilter = (typeof categories)[number]
+
+export const projects: Project[] = [
+  {
+    id: 'malmoon',
+    title: '말문트기',
+    summary: '전화가 부담스러운 사람을 위한 통화 연습 토스 미니앱',
+    category: '실서비스',
+    contribution: '기여도 100%',
+    period: '2026.12 출시',
+    stack: ['React', 'TypeScript', 'Vite', 'TDS'],
+    thumbnail: {
+      type: 'images',
+      tone: 'bg-blue-50 dark:bg-slate-800',
+      images: [
+        { src: 'img/malmoon-home.webp', alt: '말문트기 홈 화면' },
+        { src: 'img/malmoon-script.webp', alt: '3줄 대본 빈칸 채우기 화면' },
+        { src: 'img/malmoon-call.webp', alt: '60초 모의통화 화면' },
+      ],
+    },
+    links: { demo: 'https://tossminiapp.com/s/DevJKy1k', github: 'https://github.com/dhkcos16/malmoon' },
+    overview:
+      '전화가 부담스러운 사람이 상황별 3줄 대본, 예상 질문, 60초 모의통화로 통화를 미리 연습하는 앱인토스 미니앱입니다. 직접 적은 상황으로 AI 맞춤 대본도 만들어 줍니다. 기획, 디자인(로고·캐릭터·아이콘), 개발, 출시까지 혼자 진행했습니다.',
+    points: [
+      '빈칸에 입력한 호칭·호수 같은 값이 대본 문장 안에 즉시 강조되어 반영되는 구조',
+      '상대 말풍선과 내 차례 카드를 구분한 채팅형 모의통화 UI와 남은 시간 타이머',
+      'TDS 컴포넌트 기반 모바일 퍼스트 레이아웃, 매일 새 상황이 열리는 진행 바',
+      '앱인토스 웹 프레임워크, 보상형 광고 SDK, AI 대본 서버·음성 생성 연동',
+    ],
+    troubleshooting: {
+      problem: '토스 앱 웹뷰에서 즐겨찾기·탭·칩 버튼을 터치하면 주황색 포커스 테두리가 사라지지 않고 계속 남았습니다.',
+      solution: ':focus 대신 :focus-visible로 스타일을 바꿔, 터치할 때는 테두리를 숨기고 키보드로 이동할 때만 보이도록 했습니다.',
+    },
+  },
+  {
+    id: 'pyeonteori',
+    title: '편털이',
+    summary: '편의점 4사 1+1·2+1 행사 상품을 한 번에 비교하는 커머스형 미니앱',
+    category: '실서비스',
+    contribution: '기여도 100%',
+    period: '2026.12 출시',
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Zustand'],
+    thumbnail: {
+      type: 'label',
+      tone: 'bg-orange-50 dark:bg-slate-800',
+      label: '편털이',
+      caption: 'CU · GS25 · 세븐일레븐 · 이마트24',
+    },
+    links: { demo: 'https://tossminiapp.com/s/lTOtTTYw', github: 'https://github.com/dhkcos16/pyeonteori' },
+    overview:
+      'CU·GS25·세븐일레븐·이마트24의 1+1·2+1 행사 상품을 한 번에 찾아 비교하는 앱인토스 미니앱입니다. 기획·디자인·개발·출시까지 혼자 진행했고, AI 코딩 도구를 활용했습니다.',
+    points: [
+      '꿀템 TOP, 편의점별 가격 비교, 행사 배지 등 커머스 목록 UI',
+      '장바구니에 담으면 아낀 금액을 바로 계산해 보여주는 흐름',
+      'Cloudflare Workers로 카카오 로컬 API를 프록시해 내 주변 편의점 찾기 구현',
+      'shadcn/ui 컴포넌트와 Zustand 상태 관리, Vitest 단위 테스트',
+    ],
+    troubleshooting: {
+      problem: "앱인토스 첫 검수에서 토스 내비게이션 바와 앱 자체 헤더의 뒤로가기 버튼이 겹쳐 반려되었습니다.",
+      solution: "자체 헤더를 없애고 SDK 내비게이션 바로 통일했습니다. 장바구니는 history.pushState로 열어 시스템 뒤로가기로 닫히도록 수정했습니다.",
+    },
+  },
+  {
+    id: 'promo',
+    title: '뷰티 브랜드 프로모션 랜딩',
+    summary: '가상 스킨케어 브랜드의 시즌 기획전 반응형 랜딩 페이지',
+    category: '반응형',
+    contribution: '기여도 100%',
+    period: '2026.12',
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'GSAP'],
+    thumbnail: {
+      type: 'label',
+      tone: 'bg-amber-50 dark:bg-slate-800',
+      label: '겨울 보습 기획전',
+      caption: 'WINTER MOISTURE WEEK',
+    },
+    links: { demo: 'demos/promo/index.html' },
+    lighthouse: { performance: 99, accessibility: 100, bestPractices: 96, seo: 100 },
+    overview:
+      '가상 스킨케어 브랜드의 겨울 기획전 페이지입니다. 자사몰 프로모션 페이지를 순수 HTML·CSS·JS로 가볍고 빠르게 만드는 과정을 보여줍니다. 실제 브랜드의 로고나 제품 이미지는 사용하지 않습니다.',
+    points: [
+      '360~1440px 반응형, 쿠폰 코드 복사·카운트다운·상품 분류 필터 모듈화',
+      'GSAP 스크롤 연출과 prefers-reduced-motion 대응',
+      '이미지 없이 CSS로 그린 제품 일러스트, GSAP 로컬 번들로 외부 의존 최소화',
+    ],
+  },
+  {
+    id: 'cafe24',
+    title: '카페24 반응형 쇼핑몰 스킨',
+    summary: '스마트디자인 스킨을 반응형으로 커스터마이징한 쇼핑몰',
+    category: '반응형',
+    contribution: '기여도 100%',
+    period: '2026.12',
+    stack: ['카페24', 'HTML5', 'CSS3', 'JavaScript'],
+    thumbnail: {
+      type: 'label',
+      tone: 'bg-emerald-50 dark:bg-slate-800',
+      label: '카페24 스킨',
+      caption: '메인 · 상품 목록 · 상품 상세',
+    },
+    links: {},
+    inProgress: true,
+    overview:
+      '카페24 무료 쇼핑몰에 스마트디자인 스킨을 반응형으로 커스터마이징했습니다. 실제 쇼핑몰 주소에서 메인, 상품 목록, 상품 상세를 확인할 수 있습니다.',
+    points: ['스마트디자인 모듈 구조를 유지한 채 레이아웃 개편', '공통 CSS 정리로 코드 품질과 유지보수성 개선'],
+  },
+]

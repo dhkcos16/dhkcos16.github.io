@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>해울 겨울 보습 기획전 | 퍼블리싱 데모</title>
+  <meta name="description" content="가상 스킨케어 브랜드 해울의 겨울 보습 기획전 프로모션 페이지. 반응형 퍼블리싱 데모입니다.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    /* 디자인 토큰 */
+    :root {
+      --cream: #F6F0E6; --sand: #E9DDCB; --clay: #B9875E; --cocoa: #3B2A1E; --ink: #241A12;
+      --sub: #6B5747; --clay-text: #835530; --white: #FFFFFF; --sale: #C2412D;
+      --radius: 20px; --wrap: 1200px;
+    }
+    * { box-sizing: border-box; min-width: 0; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.6 "Pretendard Variable", Pretendard, system-ui, sans-serif; word-break: keep-all; overflow-x: clip; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; }
+    :focus-visible { outline: 2px solid var(--cocoa); outline-offset: 3px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 20px; }
+    @media (min-width: 768px) { .wrap { padding: 0 24px; } }
+
+    /* 상단 띠배너 */
+    .topbar { background: var(--cocoa); color: var(--cream); text-align: center; font-size: 14px; padding: 10px 20px; }
+    .topbar strong { color: #F3C9A0; }
+    .demo-note { background: var(--sand); color: var(--sub); text-align: center; font-size: 13px; padding: 6px 20px; }
+
+    .gnb { position: sticky; top: 0; z-index: 10; background: rgba(246,240,230,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--sand); }
+    .gnb .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 800; letter-spacing: .2em; font-size: 18px; text-decoration: none; }
+    .gnb nav ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+    .gnb nav a { display: block; padding: 10px 12px; font-size: 15px; text-decoration: none; border-radius: 999px; }
+    .gnb nav a:hover { background: var(--sand); }
+    @media (max-width: 600px) { .gnb nav li:not(:last-child) { display: none; } }
+
+    /* 히어로 */
+    .hero { padding: 56px 0 72px; }
+    .hero .wrap { display: grid; gap: 40px; align-items: center; }
+    @media (min-width: 1024px) { .hero .wrap { grid-template-columns: 1.05fr 1fr; } .hero { padding: 88px 0 104px; } }
+    .eyebrow { font-size: 14px; font-weight: 700; color: var(--clay-text); margin: 0; }
+    .hero h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.12; margin: 12px 0 0; letter-spacing: -.02em; }
+    .hero p.lead { font-size: 18px; color: var(--sub); margin: 20px 0 0; max-width: 34em; }
+    .countdown { display: flex; gap: 10px; margin: 32px 0 0; padding: 0; list-style: none; }
+    .countdown li { background: var(--white); border-radius: 14px; padding: 12px 0; width: 76px; text-align: center; }
+    .countdown b { display: block; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .countdown span { font-size: 12px; color: var(--sub); }
+    .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; margin-top: 28px; border-radius: 999px; background: var(--cocoa); color: var(--cream); font-weight: 700; text-decoration: none; }
+    .cta:hover { background: var(--ink); }
+
+    /* 히어로 그림: CSS로 그린 용기 */
+    .stage { position: relative; aspect-ratio: 5 / 4; background: var(--sand); border-radius: 32px; overflow: hidden; }
+    .stage::before { content: ""; position: absolute; width: 70%; aspect-ratio: 1; border-radius: 50%; background: #F3E6D3; left: 15%; top: 8%; }
+    .stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 26%; background: #DCCAB2; }
+    .bottle { position: absolute; bottom: 18%; border-radius: 18px 18px 14px 14px; box-shadow: inset -10px 0 0 rgba(0,0,0,.06); z-index: 1; }
+    .bottle::before { content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: 100%; border-radius: 6px 6px 0 0; background: var(--cocoa); }
+    .bottle::after { content: attr(data-name); position: absolute; left: 0; right: 0; top: 38%; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .18em; color: var(--cocoa); }
+    .b1 { left: 14%; width: 22%; height: 46%; background: #FBF7F1; }
+    .b1::before { width: 40%; height: 14%; }
+    .b2 { left: 40%; width: 24%; height: 58%; background: #EBD3B8; }
+    .b2::before { width: 30%; height: 12%; }
+    .b3 { left: 68%; width: 20%; height: 30%; background: #FFFFFF; border-radius: 12px; }
+    .b3::before { width: 90%; height: 18%; border-radius: 8px 8px 0 0; }
+    .tag-sale { position: absolute; right: 6%; top: 8%; z-index: 2; width: 96px; height: 96px; border-radius: 50%; background: var(--sale); color: #fff; display: grid; place-content: center; text-align: center; font-weight: 800; line-height: 1.1; }
+    .tag-sale small { font-size: 12px; font-weight: 600; }
+
+    section { padding: 72px 0; }
+    @media (min-width: 1024px) { section { padding: 104px 0; } }
+    .sec-title { font-size: clamp(26px, 3.6vw, 38px); line-height: 1.25; margin: 0; }
+    .sec-desc { color: var(--sub); margin: 12px 0 0; }
+
+    /* 쿠폰 */
+    .coupons { background: var(--white); }
+    .coupon-list { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 16px; }
+    @media (min-width: 768px) { .coupon-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .coupon { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 24px; border-radius: var(--radius); background: var(--cream); border: 1.5px dashed var(--clay); }
+    .coupon b { font-size: 32px; line-height: 1.1; color: var(--cocoa); }
+    .coupon p { margin: 0; color: var(--sub); font-size: 15px; }
+    .coupon button { margin-top: 12px; min-height: 44px; border: 0; border-radius: 999px; background: var(--cocoa); color: var(--cream); font: inherit; font-weight: 700; cursor: pointer; }
+    .coupon button[aria-pressed="true"] { background: var(--clay); }
+
+    /* 상품 */
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 28px; }
+    .tabs button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--sand); background: var(--white); font: inherit; font-size: 15px; cursor: pointer; }
+    .tabs button[aria-pressed="true"] { background: var(--cocoa); border-color: var(--cocoa); color: var(--cream); font-weight: 700; }
+    .products { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 24px 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (min-width: 1024px) { .products { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px 24px; } }
+    .product a { text-decoration: none; display: block; }
+    .thumb { position: relative; aspect-ratio: 4 / 5; border-radius: 16px; background: var(--sand); display: grid; place-items: end center; padding-bottom: 14%; overflow: hidden; }
+    .thumb i { display: block; width: 34%; height: 52%; border-radius: 14px 14px 10px 10px; background: var(--c, #FBF7F1); box-shadow: inset -8px 0 0 rgba(0,0,0,.06); position: relative; }
+    .thumb i::before { content: ""; position: absolute; bottom: 100%; left: 30%; width: 40%; height: 14%; background: var(--cocoa); border-radius: 5px 5px 0 0; }
+    .badge { position: absolute; left: 10px; top: 10px; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--white); }
+    .badge.best { background: var(--cocoa); color: var(--cream); }
+    .product h3 { font-size: 16px; font-weight: 600; margin: 12px 0 0; line-height: 1.4; }
+    .price { margin: 6px 0 0; display: flex; gap: 6px; align-items: baseline; flex-wrap: wrap; white-space: nowrap; }
+    .price .rate { color: var(--sale); font-weight: 800; }
+    .price .now { font-weight: 800; font-size: 18px; }
+    .price del { color: var(--sub); font-size: 14px; }
+    .product[hidden] { display: none; }
+
+    /* 루틴 */
+    .routine ol { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 16px; counter-reset: step; }
+    @media (min-width: 768px) { .routine ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .routine li { background: var(--white); border-radius: var(--radius); padding: 28px; counter-increment: step; }
+    .routine li::before { content: "STEP " counter(step); font-size: 13px; font-weight: 700; color: var(--clay-text); }
+    .routine h3 { margin: 8px 0 0; font-size: 20px; }
+    .routine p { margin: 8px 0 0; color: var(--sub); }
+
+    /* FAQ */
+    .faq { background: var(--white); }
+    .faq details { border-bottom: 1px solid var(--sand); }
+    .faq summary { cursor: pointer; list-style: none; padding: 20px 0; font-weight: 600; display: flex; justify-content: space-between; gap: 16px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; font-size: 22px; line-height: 1; color: var(--clay-text); }
+    .faq details[open] summary::after { content: "−"; }
+    .faq details p { margin: 0 0 20px; color: var(--sub); }
+    .faq .list { margin-top: 24px; border-top: 1px solid var(--sand); }
+
+    footer { background: var(--cocoa); color: var(--sand); padding: 40px 0; font-size: 14px; }
+    footer p { margin: 0; }
+
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--cream); padding: 12px 20px; border-radius: 999px; font-size: 15px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .toast.show { opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .toast { transition: none; } }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">본문 바로가기</a>
+  <p class="topbar">지금 가입하면 <strong>첫 구매 15% 쿠폰</strong> + 무료배송</p>
+  <p class="demo-note">이 페이지는 가상 브랜드로 만든 퍼블리싱 데모입니다. 실제 판매하지 않습니다.</p>
+
+  <header class="gnb">
+    <div class="wrap">
+      <a class="logo" href="#main">HAEUL</a>
+      <nav aria-label="기획전 메뉴">
+        <ul>
+          <li><a href="#coupons">쿠폰</a></li>
+          <li><a href="#products">상품</a></li>
+          <li><a href="#routine">루틴</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero__text">
+          <p class="eyebrow">WINTER MOISTURE WEEK · 12.15 – 12.28</p>
+          <h1 id="hero-title">건조한 겨울,<br>보습은 한 겹 더 깊게</h1>
+          <p class="lead">세라마이드 보습 라인 전 품목 최대 40% 할인. 기간 한정 세트와 쿠폰을 놓치지 마세요.</p>
+          <ul class="countdown" aria-label="기획전 종료까지 남은 시간" data-end="2026-12-28T23:59:59+09:00">
+            <li><b data-unit="d">00</b><span>일</span></li>
+            <li><b data-unit="h">00</b><span>시간</span></li>
+            <li><b data-unit="m">00</b><span>분</span></li>
+            <li><b data-unit="s">00</b><span>초</span></li>
+          </ul>
+          <p class="sr-only" id="countdown-text" aria-live="off"></p>
+          <a class="cta" href="#products">기획전 상품 보기</a>
+        </div>
+        <div class="stage" role="img" aria-label="크림, 세럼, 밤 세 가지 보습 제품 일러스트">
+          <span class="bottle b1" data-name="CREAM"></span>
+          <span class="bottle b2" data-name="SERUM"></span>
+          <span class="bottle b3" data-name="BALM"></span>
+          <span class="tag-sale" aria-hidden="true">최대<br>40%<small>OFF</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="coupons" id="coupons" aria-labelledby="coupon-title">
+      <div class="wrap">
+        <h2 class="sec-title reveal" id="coupon-title">기획전 쿠폰</h2>
+        <p class="sec-desc reveal">쿠폰 코드를 복사해 결제 단계에서 입력하세요.</p>
+        <ul class="coupon-list">
+          <li class="coupon reveal"><b>3,000원</b><p>2만 원 이상 구매 시</p><button type="button" data-code="WINTER3K">코드 복사<span class="sr-only">: 3,000원 쿠폰</span></button></li>
+          <li class="coupon reveal"><b>10%</b><p>4만 원 이상 구매 시, 최대 1만 원</p><button type="button" data-code="WINTER10">코드 복사<span class="sr-only">: 10% 쿠폰</span></button></li>
+          <li class="coupon reveal"><b>무료배송</b><p>기획전 기간 전 상품</p><button type="button" data-code="FREESHIP">코드 복사<span class="sr-only">: 무료배송 쿠폰</span></button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="products" aria-labelledby="product-title">
+      <div class="wrap">
+        <h2 class="sec-title reveal" id="product-title">기획전 상품</h2>
+        <div class="tabs" role="group" aria-label="상품 분류">
+          <button type="button" aria-pressed="true" data-filter="all">전체</button>
+          <button type="button" aria-pressed="false" data-filter="cream">크림</button>
+          <button type="button" aria-pressed="false" data-filter="serum">세럼</button>
+          <button type="button" aria-pressed="false" data-filter="set">세트</button>
+        </div>
+        <p class="sr-only" aria-live="polite" id="filter-status"></p>
+        <ul class="products" id="product-list"></ul>
+      </div>
+    </section>
+
+    <section class="routine" id="routine" aria-labelledby="routine-title">
+      <div class="wrap">
+        <h2 class="sec-title reveal" id="routine-title">겨울 보습 3단계 루틴</h2>
+        <ol>
+          <li class="reveal"><h3>세럼으로 채우기</h3><p>세안 직후 세럼 두 방울을 얼굴 전체에 눌러 흡수시킵니다.</p></li>
+          <li class="reveal"><h3>크림으로 감싸기</h3><p>건조한 볼과 입가에 크림을 한 번 더 겹쳐 바릅니다.</p></li>
+          <li class="reveal"><h3>밤으로 잠그기</h3><p>외출 전 손끝으로 밤을 덧발라 수분이 날아가지 않게 합니다.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap">
+        <h2 class="sec-title reveal" id="faq-title">자주 묻는 질문</h2>
+        <div class="list">
+          <details><summary>쿠폰은 중복으로 쓸 수 있나요?</summary><p>금액 할인 쿠폰 1장과 무료배송 쿠폰 1장을 함께 쓸 수 있습니다.</p></details>
+          <details><summary>기획전 세트 구성은 바뀌지 않나요?</summary><p>기간 중 구성은 동일하며, 준비된 수량이 모두 판매되면 조기 종료됩니다.</p></details>
+          <details><summary>교환·반품은 어떻게 하나요?</summary><p>미개봉 상품은 수령 후 7일 안에 마이페이지에서 신청할 수 있습니다.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap"><p>HAEUL은 퍼블리싱 데모를 위해 만든 가상 브랜드입니다. 디자인·마크업: 김동휘</p></div>
+  </footer>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/gsap.min.js"></script>
+  <script src="js/ScrollTrigger.min.js"></script>
+  <script>
+  {
+    // 상품 데이터
+    const products = [
+      { name: '세라 딥 모이스처 크림 50ml', cat: 'cream', rate: 30, price: 32000, badge: 'BEST', color: '#FBF7F1' },
+      { name: '세라 장벽 세럼 30ml', cat: 'serum', rate: 25, price: 28000, badge: '', color: '#EBD3B8' },
+      { name: '세라 립앤치크 밤 15g', cat: 'cream', rate: 20, price: 16000, badge: 'NEW', color: '#FFFFFF' },
+      { name: '겨울 보습 3종 세트', cat: 'set', rate: 40, price: 76000, badge: 'BEST', color: '#E2C7A6' },
+      { name: '세라 수분 토너 200ml', cat: 'serum', rate: 20, price: 22000, badge: '', color: '#F3EADF' },
+      { name: '세라 나이트 슬리핑 마스크 80ml', cat: 'cream', rate: 25, price: 30000, badge: '', color: '#D9C2A6' },
+      { name: '크림 + 세럼 듀오 세트', cat: 'set', rate: 35, price: 60000, badge: '', color: '#EFDCC5' },
+      { name: '세라 핸드 크림 3입', cat: 'set', rate: 30, price: 24000, badge: 'NEW', color: '#FFFDF9' },
+    ]
+    const won = n => n.toLocaleString('ko-KR') + '원'
+    const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
+    const list = document.getElementById('product-list')
+    list.innerHTML = products.map(p => {
+      const now = Math.round(p.price * (100 - p.rate) / 100 / 100) * 100
+      return `<li class="product" data-cat="${p.cat}">
+        <a href="#products">
+          <div class="thumb" style="--c:${p.color}">${p.badge ? `<span class="badge${p.badge === 'BEST' ? ' best' : ''}">${p.badge}</span>` : ''}<i aria-hidden="true"></i></div>
+          <h3>${esc(p.name)}</h3>
+          <p class="price"><span class="rate">${p.rate}%</span><span class="now">${won(now)}</span><del><span class="sr-only">정가 </span>${won(p.price)}</del></p>
+        </a></li>`
+    }).join('')
+
+    // 분류 필터
+    const tabs = document.querySelectorAll('.tabs button')
+    const status = document.getElementById('filter-status')
+    tabs.forEach(btn => btn.addEventListener('click', () => {
+      tabs.forEach(b => b.setAttribute('aria-pressed', String(b === btn)))
+      const f = btn.dataset.filter
+      let count = 0
+      list.querySelectorAll('.product').forEach(li => { const show = f === 'all' || li.dataset.cat === f; li.hidden = !show; if (show) count++ })
+      status.textContent = `${btn.textContent} 상품 ${count}개`
+    }))
+
+    // 카운트다운
+    const cd = document.querySelector('.countdown')
+    const end = new Date(cd.dataset.end).getTime()
+    const cells = { d: cd.querySelector('[data-unit=d]'), h: cd.querySelector('[data-unit=h]'), m: cd.querySelector('[data-unit=m]'), s: cd.querySelector('[data-unit=s]') }
+    const pad = n => String(n).padStart(2, '0')
+    const tick = () => {
+      let t = Math.max(0, Math.floor((end - Date.now()) / 1000))
+      const d = Math.floor(t / 86400); t -= d * 86400
+      const h = Math.floor(t / 3600); t -= h * 3600
+      const m = Math.floor(t / 60); const s = t - m * 60
+      cells.d.textContent = pad(d); cells.h.textContent = pad(h); cells.m.textContent = pad(m); cells.s.textContent = pad(s)
+      document.getElementById('countdown-text').textContent = `종료까지 ${d}일 ${h}시간 ${m}분`
+    }
+    tick(); setInterval(tick, 1000)
+
+    // 쿠폰 복사
+    const toast = document.querySelector('.toast')
+    let timer
+    const show = msg => { toast.textContent = msg; toast.classList.add('show'); clearTimeout(timer); timer = setTimeout(() => toast.classList.remove('show'), 2500) }
+    document.querySelectorAll('.coupon button').forEach(btn => btn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(btn.dataset.code); btn.setAttribute('aria-pressed', 'true'); show(`쿠폰 코드 ${btn.dataset.code}가 복사되었습니다.`) }
+      catch { show(`쿠폰 코드: ${btn.dataset.code}`) }
+    }))
+
+    // 스크롤 연출 (모션 줄이기 설정 시 생략)
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!reduce && window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger)
+      gsap.from('.hero__text > *', { y: 24, opacity: 0, duration: .6, stagger: .08, ease: 'power2.out' })
+      gsap.from('.bottle', { y: 40, opacity: 0, duration: .7, stagger: .12, delay: .2, ease: 'back.out(1.6)' })
+      gsap.utils.toArray('.reveal, .product').forEach(el => {
+        gsap.from(el, { y: 28, opacity: 0, duration: .6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } })
+      })
+    }
+  }
+  </script>
+</body>
+</html>
