@@ -14,7 +14,7 @@ const career = [
 
 const skills = [
   { title: 'Markup & Style', items: ['HTML5', 'CSS3', 'Sass(SCSS)', 'Tailwind CSS', 'Bootstrap', '반응형 웹', '웹접근성(WA)', '크로스 브라우징'] },
-  { title: 'Frontend & Interaction', items: ['React', 'TypeScript', 'JavaScript (ES6+)', 'jQuery', 'GSAP', 'Swiper', 'Vue / Nuxt', 'Zustand'] },
+  { title: 'Frontend & Interaction', items: ['React', 'TypeScript', 'JavaScript (ES6+)', 'jQuery', 'GSAP', 'Swiper', 'Zustand'] },
   { title: 'Workflow & Tools', items: ['Figma', 'Zeplin', 'Photoshop', 'Illustrator', 'Git / GitHub / GitLab', 'SVN', 'Vite', 'WebSquare5', '카페24'] },
 ]
 
