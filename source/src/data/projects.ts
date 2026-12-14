@@ -25,6 +25,8 @@ export interface Project {
   points: string[]
   troubleshooting?: { problem: string; solution: string }
   lighthouse?: Lighthouse
+  /** 측정값이 없을 때 보여줄 안내 */
+  lighthouseNote?: string
 }
 
 export const categories = ['전체', '실서비스', '반응형'] as const
@@ -115,6 +117,31 @@ export const projects: Project[] = [
       '360~1440px 반응형, 쿠폰 코드 복사·카운트다운·상품 분류 필터 모듈화',
       'GSAP 스크롤 연출과 prefers-reduced-motion 대응',
       '이미지 없이 CSS로 그린 제품 일러스트, GSAP 로컬 번들로 외부 의존 최소화',
+    ],
+  },
+  {
+    id: 'milkt',
+    title: '밀크T 브랜드웹·태블릿 퍼블리싱',
+    summary: '천재교과서 밀크T초등·밀크T글로벌 PC·태블릿·모바일 적응형 퍼블리싱',
+    category: '반응형',
+    contribution: '퍼블리싱 담당',
+    period: '2021.09 – 2024.12',
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'jQuery', 'Swiper'],
+    thumbnail: {
+      type: 'label',
+      tone: 'bg-green-50 dark:bg-slate-800',
+      label: '밀크T',
+      caption: 'PC · 태블릿 · 모바일',
+    },
+    links: { demo: 'https://global.milkt.co.kr' },
+    lighthouseNote: '회사 운영 사이트라 개인 측정값은 싣지 않았습니다.',
+    overview:
+      '천재교과서 IT부문 퍼블리싱팀에서 3년여 동안 밀크T초등·밀크T아이 브랜드웹과 학습용 태블릿 화면을 퍼블리싱하고 운영했습니다. 기획자, 디자이너, 프론트엔드·백엔드 개발자와 협업했습니다.',
+    points: [
+      '밀크T글로벌 웹사이트 신규 구축 (2024.11–12): PC(global.milkt.co.kr)와 모바일(mglobal.milkt.co.kr) 적응형 퍼블리싱',
+      '밀크T초등 브랜드웹 메인 비주얼 Swiper 구현 (2024.11–12): PC·모바일 메인 롤링 배너',
+      '밀크T초등 태블릿 대규모 개편 (2024.08–10): 오늘의 학습, 전체 메뉴, 학습 페이지 리뉴얼 (유료 학습기기라 공개 URL 없음)',
+      '밀크T초등 무료체험 페이지 퍼블리싱과 운영 (2024.06–07)',
     ],
   },
   {

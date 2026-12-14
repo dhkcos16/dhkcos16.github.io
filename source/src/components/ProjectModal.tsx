@@ -102,7 +102,7 @@ export default function ProjectModal({ project, onClose }: Props) {
           </ul>
         ) : (
           <p className="mt-3 text-[15px] text-gray-600 dark:text-slate-400">
-            {project.inProgress ? '제작 완료 후 측정값을 공개합니다.' : '토스 앱 안에서 실행되는 미니앱이라 Lighthouse 측정 대상이 아닙니다.'}
+            {project.lighthouseNote ?? (project.inProgress ? '제작 완료 후 측정값을 공개합니다.' : '토스 앱 안에서 실행되는 미니앱이라 Lighthouse 측정 대상이 아닙니다.')}
           </p>
         )}
       </div>

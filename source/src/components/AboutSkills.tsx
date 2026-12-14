@@ -13,9 +13,9 @@ const career = [
 ]
 
 const skills = [
-  { title: 'Markup & Style', items: ['HTML5', 'CSS3', 'Tailwind CSS', '반응형 웹', '웹접근성(WA)', '크로스 브라우징'] },
-  { title: 'Frontend & Interaction', items: ['React', 'TypeScript', 'JavaScript (ES6+)', 'GSAP', 'Zustand'] },
-  { title: 'Workflow & Tools', items: ['Figma', 'Git / GitHub', 'SVN', 'Vite', 'WebSquare5', '카페24'] },
+  { title: 'Markup & Style', items: ['HTML5', 'CSS3', 'Sass(SCSS)', 'Tailwind CSS', 'Bootstrap', '반응형 웹', '웹접근성(WA)', '크로스 브라우징'] },
+  { title: 'Frontend & Interaction', items: ['React', 'TypeScript', 'JavaScript (ES6+)', 'jQuery', 'GSAP', 'Swiper', 'Vue / Nuxt', 'Zustand'] },
+  { title: 'Workflow & Tools', items: ['Figma', 'Zeplin', 'Photoshop', 'Illustrator', 'Git / GitHub / GitLab', 'SVN', 'Vite', 'WebSquare5', '카페24'] },
 ]
 
 export default function AboutSkills() {
@@ -46,7 +46,7 @@ export default function AboutSkills() {
             ))}
             <div>
               <dt className="text-[13px] font-medium text-gray-600 dark:text-slate-400">자격 · 학력</dt>
-              <dd className="mt-1 text-[15px] leading-relaxed">웹디자인개발기능사 (2021.04) · 명지대학교 경제학 학사</dd>
+              <dd className="mt-1 text-[15px] leading-relaxed">웹디자인개발기능사 (2021.04) · SBS아카데미컴퓨터아트학원 웹퍼블리셔 과정 (2020.10–2021.03) · 명지대학교 경제학 학사</dd>
             </div>
           </dl>
         </Reveal>

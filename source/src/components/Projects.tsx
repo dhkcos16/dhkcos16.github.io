@@ -59,7 +59,7 @@ export default function Projects() {
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2 id="projects-title" className={h2}>Projects</h2>
-            <p className="mt-3 text-gray-600 dark:text-slate-400">직접 출시해 운영 중인 앱 2개와 이커머스 퍼블리싱 데모 2개입니다.</p>
+            <p className="mt-3 text-gray-600 dark:text-slate-400">직접 출시한 앱 2개, 이커머스 퍼블리싱 데모 2개, 천재교과서 실무 프로젝트입니다.</p>
           </div>
           <div role="group" aria-label="프로젝트 분류 필터" className="flex flex-wrap gap-2">
             {categories.map((c) => (
