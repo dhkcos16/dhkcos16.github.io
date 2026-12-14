@@ -74,9 +74,9 @@ export const projects: Project[] = [
       type: 'images',
       tone: 'bg-orange-50 dark:bg-slate-800',
       images: [
-        { src: 'img/pyeonteori-home.webp', alt: '편털이 홈 화면: 편의점별 1+1 행사 상품 목록' },
-        { src: 'img/pyeonteori-top.webp', alt: '12월 1+1 가성비 꿀템 TOP 순위 화면' },
-        { src: 'img/pyeonteori-nearby.webp', alt: '내 주변 편의점과 매장별 행사 상품 화면' },
+        { src: 'img/pyeonteori-home-v2.webp', alt: '편털이 홈 화면: 같은 상품 최대 가격 차이 배너와 편의점별 행사 상품 목록' },
+        { src: 'img/pyeonteori-top-v2.webp', alt: '12월 1+1 가성비 꿀템 TOP 순위 화면' },
+        { src: 'img/pyeonteori-nearby-v2.webp', alt: '내 주변 편의점과 매장별 행사 상품 화면' },
       ],
     },
     links: { demo: 'https://tossminiapp.com/s/lTOtTTYw', github: 'https://github.com/dhkcos16/pyeonteori' },
