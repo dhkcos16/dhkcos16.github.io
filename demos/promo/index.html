@@ -26,7 +26,7 @@
     /* 상단 띠배너 */
     .topbar { background: var(--cocoa); color: var(--cream); text-align: center; font-size: 14px; padding: 10px 20px; }
     .topbar strong { color: #F3C9A0; }
-    .demo-note { background: var(--sand); color: var(--sub); text-align: center; font-size: 13px; padding: 6px 20px; }
+    .demo-note { background: var(--sand); color: var(--sub); text-align: center; font-size: 14px; padding: 6px 20px; }
 
     .gnb { position: sticky; top: 0; z-index: 10; background: rgba(246,240,230,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--sand); }
     .gnb .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
@@ -41,12 +41,12 @@
     .hero .wrap { display: grid; gap: 40px; align-items: center; }
     @media (min-width: 1024px) { .hero .wrap { grid-template-columns: 1.05fr 1fr; } .hero { padding: 88px 0 104px; } }
     .eyebrow { font-size: 14px; font-weight: 700; color: var(--clay-text); margin: 0; }
-    .hero h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.12; margin: 12px 0 0; letter-spacing: -.02em; }
+    .hero h1 { font-size: clamp(36px, 6vw, 64px); line-height: 1.15; margin: 12px 0 0; letter-spacing: -.01em; }
     .hero p.lead { font-size: 18px; color: var(--sub); margin: 20px 0 0; max-width: 34em; }
     .countdown { display: flex; gap: 10px; margin: 32px 0 0; padding: 0; list-style: none; }
     .countdown li { background: var(--white); border-radius: 14px; padding: 12px 0; width: 76px; text-align: center; }
     .countdown b { display: block; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-    .countdown span { font-size: 12px; color: var(--sub); }
+    .countdown span { font-size: 14px; color: var(--sub); }
     .cta { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; margin-top: 28px; border-radius: 999px; background: var(--cocoa); color: var(--cream); font-weight: 700; text-decoration: none; }
     .cta:hover { background: var(--ink); }
 
@@ -104,7 +104,7 @@
     .routine ol { list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 16px; counter-reset: step; }
     @media (min-width: 768px) { .routine ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .routine li { background: var(--white); border-radius: var(--radius); padding: 28px; counter-increment: step; }
-    .routine li::before { content: "STEP " counter(step); font-size: 13px; font-weight: 700; color: var(--clay-text); }
+    .routine li::before { content: "STEP " counter(step); font-size: 14px; font-weight: 700; color: var(--clay-text); }
     .routine h3 { margin: 8px 0 0; font-size: 20px; }
     .routine p { margin: 8px 0 0; color: var(--sub); }
 
@@ -292,10 +292,9 @@
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (!reduce && window.gsap && window.ScrollTrigger) {
       gsap.registerPlugin(ScrollTrigger)
-      gsap.from('.hero__text > *', { y: 24, opacity: 0, duration: .6, stagger: .08, ease: 'power2.out' })
-      gsap.from('.bottle', { y: 40, opacity: 0, duration: .7, stagger: .12, delay: .2, ease: 'back.out(1.6)' })
+      // 첫 화면(히어로)은 애니메이션 없이 바로 보여 주고, 스크롤로 들어오는 요소만 짧게(0.3초) 등장
       gsap.utils.toArray('.reveal, .product').forEach(el => {
-        gsap.from(el, { y: 28, opacity: 0, duration: .6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } })
+        gsap.from(el, { y: 16, opacity: 0, duration: .3, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } })
       })
     }
   }
