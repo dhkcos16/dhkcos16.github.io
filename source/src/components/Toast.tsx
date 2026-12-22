@@ -5,7 +5,7 @@ export default function Toast({ message }: Props) {
   return (
     <div role="status" aria-live="polite" className="pointer-events-none fixed inset-x-0 bottom-6 z-50 flex justify-center px-5">
       {message && (
-        <p className="rounded-full bg-gray-900 px-5 py-3 text-[15px] font-medium text-white shadow-lg dark:bg-slate-50 dark:text-slate-950">{message}</p>
+        <p className="rounded-full bg-inverted px-5 py-3 text-base font-medium text-on-dark shadow-lg dark:text-on-light">{message}</p>
       )}
     </div>
   )

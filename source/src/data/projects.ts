@@ -43,7 +43,7 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Vite', 'TDS'],
     thumbnail: {
       type: 'images',
-      tone: 'bg-blue-50 dark:bg-slate-800',
+      tone: 'bg-blue-subtle',
       images: [
         { src: 'img/malmoon-home.webp', alt: '말문트기 홈 화면' },
         { src: 'img/malmoon-script.webp', alt: '3줄 대본 빈칸 채우기 화면' },
@@ -74,7 +74,7 @@ export const projects: Project[] = [
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Zustand'],
     thumbnail: {
       type: 'images',
-      tone: 'bg-orange-50 dark:bg-slate-800',
+      tone: 'bg-orange-subtle',
       images: [
         { src: 'img/pyeonteori-home-v2.webp', alt: '편털이 홈 화면: 같은 상품 최대 가격 차이 배너와 편의점별 행사 상품 목록' },
         { src: 'img/pyeonteori-top-v2.webp', alt: '12월 1+1 가성비 꿀템 TOP 순위 화면' },
@@ -105,7 +105,7 @@ export const projects: Project[] = [
     stack: ['HTML5', 'CSS3', 'JavaScript', 'GSAP'],
     thumbnail: {
       type: 'label',
-      tone: 'bg-amber-50 dark:bg-slate-800',
+      tone: 'bg-yellow-subtle',
       label: '겨울 보습 기획전',
       caption: 'WINTER MOISTURE WEEK',
     },
@@ -129,7 +129,7 @@ export const projects: Project[] = [
     stack: ['HTML5', 'CSS3', 'JavaScript', 'jQuery', 'Swiper'],
     thumbnail: {
       type: 'label',
-      tone: 'bg-green-50 dark:bg-slate-800',
+      tone: 'bg-green-subtle',
       label: '밀크T',
       caption: 'PC · 태블릿 · 모바일',
     },
@@ -158,7 +158,7 @@ export const projects: Project[] = [
     stack: ['카페24', 'HTML5', 'CSS3', 'JavaScript'],
     thumbnail: {
       type: 'label',
-      tone: 'bg-emerald-50 dark:bg-slate-800',
+      tone: 'bg-teal-subtle',
       label: '카페24 스킨',
       caption: '메인 · 상품 목록 · 상품 상세',
     },
