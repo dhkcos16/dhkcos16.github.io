@@ -20,42 +20,42 @@ const skills = [
 
 export default function AboutSkills() {
   return (
-    <section id="about" aria-labelledby="about-title" className="border-y border-gray-200 bg-gray-50 py-20 lg:py-[120px] dark:border-slate-800 dark:bg-slate-900">
+    <section id="about" aria-labelledby="about-title" className="border-y border-border bg-muted py-20 lg:py-30">
       <div className={`${container} grid grid-cols-1 gap-12 lg:grid-cols-12`}>
         <Reveal className="lg:col-span-5">
           <h2 id="about-title" className={h2}>About Me</h2>
           <ol className="mt-8 space-y-5">
             {strengths.map((s, i) => (
               <li key={s} className="flex gap-4">
-                <span aria-hidden="true" className="text-[14px] font-bold leading-[1.6] text-blue-600 dark:text-blue-500">
+                <span aria-hidden="true" className="text-sm font-bold leading-relaxed text-accent">
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <p className="leading-relaxed">{s}</p>
               </li>
             ))}
           </ol>
-          <dl className="mt-10 space-y-5 border-t border-gray-200 pt-8 dark:border-slate-800">
+          <dl className="mt-10 space-y-5 border-t border-border pt-8">
             {career.map((c) => (
               <div key={c.org}>
-                <dt className="text-[13px] font-medium text-gray-600 dark:text-slate-400">{c.period}</dt>
+                <dt className="text-sm font-medium text-secondary">{c.period}</dt>
                 <dd className="mt-1 leading-relaxed">
                   <strong className="font-semibold">{c.org}</strong>
-                  <span className="block text-[15px] text-gray-600 dark:text-slate-400">{c.desc}</span>
+                  <span className="block text-secondary">{c.desc}</span>
                 </dd>
               </div>
             ))}
             <div>
-              <dt className="text-[13px] font-medium text-gray-600 dark:text-slate-400">자격 · 학력</dt>
-              <dd className="mt-1 text-[15px] leading-relaxed">웹디자인개발기능사 (2021.04) · SBS아카데미컴퓨터아트학원 웹퍼블리셔 과정 (2020.10–2021.03) · 명지대학교 경제학 학사</dd>
+              <dt className="text-sm font-medium text-secondary">자격 · 학력</dt>
+              <dd className="mt-1 leading-relaxed">웹디자인개발기능사 (2021.04) · SBS아카데미컴퓨터아트학원 웹퍼블리셔 과정 (2020.10–2021.03) · 명지대학교 경제학 학사</dd>
             </div>
           </dl>
         </Reveal>
         <Reveal className="lg:col-span-7" delay={120}>
-          <h3 className="text-[20px] font-semibold lg:text-[22px]">Skills</h3>
-          <div className="mt-6 space-y-6">
+          <h3 className="text-xl font-semibold">Skills</h3>
+          <div className="mt-6 divide-y divide-border border-y border-border">
             {skills.map((g) => (
-              <div key={g.title} className="rounded-2xl border border-gray-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-950">
-                <h4 className="text-[15px] font-semibold text-blue-600 dark:text-blue-500">{g.title}</h4>
+              <div key={g.title} className="py-6">
+                <h4 className="text-base font-semibold text-accent">{g.title}</h4>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {g.items.map((it) => (
                     <li key={it} className={chip}>{it}</li>

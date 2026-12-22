@@ -1,10 +1,10 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { Icon } from '@astryxdesign/core/Icon'
 import Reveal from './Reveal'
 import { container, focusRing, h2, h3 } from './ui'
 
-const card = 'flex flex-col rounded-2xl border border-gray-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-950'
-const desc = 'mt-2 text-[15px] leading-relaxed text-gray-600 dark:text-slate-400'
+const card = 'flex flex-col rounded-lg border border-border bg-card p-6'
+const desc = 'mt-2 leading-relaxed text-secondary'
 
 function Accordion() {
   const base = useId()
@@ -15,7 +15,7 @@ function Accordion() {
   ]
   const [open, setOpen] = useState<number | null>(0)
   return (
-    <div className="mt-5 divide-y divide-gray-200 rounded-xl border border-gray-200 dark:divide-slate-800 dark:border-slate-800">
+    <div className="mt-5 divide-y divide-border rounded-md border border-border">
       {items.map((it, i) => {
         const expanded = open === i
         return (
@@ -27,13 +27,13 @@ function Accordion() {
                 aria-expanded={expanded}
                 aria-controls={`${base}-p${i}`}
                 onClick={() => setOpen(expanded ? null : i)}
-                className={`flex min-h-12 w-full items-center justify-between gap-3 px-4 text-left text-[15px] font-medium ${focusRing}`}
+                className={`flex min-h-12 w-full items-center justify-between gap-3 px-4 text-left text-base font-medium ${focusRing}`}
               >
                 {it.q}
-                <ChevronDown size={18} aria-hidden="true" className={`shrink-0 transition-transform motion-reduce:transition-none ${expanded ? 'rotate-180' : ''}`} />
+                <Icon icon="chevronDown" size="sm" className={`shrink-0 transition-transform duration-200 motion-reduce:transition-none ${expanded ? 'rotate-180' : ''}`} />
               </button>
             </h4>
-            <div id={`${base}-p${i}`} role="region" aria-labelledby={`${base}-h${i}`} hidden={!expanded} className="px-4 pb-4 text-[14px] leading-relaxed text-gray-600 dark:text-slate-400">
+            <div id={`${base}-p${i}`} role="region" aria-labelledby={`${base}-h${i}`} hidden={!expanded} className="px-4 pb-4 text-sm leading-relaxed text-secondary">
               {it.a}
             </div>
           </div>
@@ -66,7 +66,7 @@ function Tabs() {
   }
   return (
     <div className="mt-5">
-      <div role="tablist" aria-label="마크업 원칙" className="flex gap-1 rounded-full bg-gray-100 p-1 dark:bg-slate-800">
+      <div role="tablist" aria-label="마크업 원칙" className="flex gap-1 rounded-full bg-muted p-1">
         {tabs.map((t, i) => (
           <button
             key={t.label}
@@ -79,8 +79,8 @@ function Tabs() {
             tabIndex={sel === i ? 0 : -1}
             onClick={() => setSel(i)}
             onKeyDown={onKey}
-            className={`min-h-10 flex-1 rounded-full text-[14px] font-medium ${focusRing} ${
-              sel === i ? 'bg-white text-gray-900 shadow-sm dark:bg-slate-950 dark:text-slate-50' : 'text-gray-600 dark:text-slate-400'
+            className={`min-h-10 flex-1 rounded-full text-sm font-medium ${focusRing} ${
+              sel === i ? 'bg-surface text-primary shadow-sm' : 'text-secondary'
             }`}
           >
             {t.label}
@@ -88,7 +88,7 @@ function Tabs() {
         ))}
       </div>
       {tabs.map((t, i) => (
-        <div key={t.label} role="tabpanel" id={`${base}-tp${i}`} aria-labelledby={`${base}-t${i}`} tabIndex={0} hidden={sel !== i} className={`mt-4 rounded-xl bg-gray-50 p-4 text-[14px] leading-relaxed dark:bg-slate-900 ${focusRing}`}>
+        <div key={t.label} role="tabpanel" id={`${base}-tp${i}`} aria-labelledby={`${base}-t${i}`} tabIndex={0} hidden={sel !== i} className={`mt-4 rounded-md bg-muted p-4 text-sm leading-relaxed ${focusRing}`}>
           {t.body}
         </div>
       ))}
@@ -112,26 +112,26 @@ function ScrollProgress() {
   }, [])
   return (
     <>
-      <div className="fixed inset-x-0 top-0 z-50 h-[3px]" aria-hidden="true">
-        <div className="h-full bg-blue-600 dark:bg-blue-500" style={{ width: `${pct}%` }} />
+      <div className="fixed inset-x-0 top-0 z-50 h-0.75" aria-hidden="true">
+        <div className="h-full bg-accent-bg" style={{ width: `${pct}%` }} />
       </div>
       <div className="mt-5" role="progressbar" aria-label="페이지 스크롤 진행률" aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
-        <div className="h-3 overflow-hidden rounded-full bg-gray-100 dark:bg-slate-800">
-          <div className="h-full rounded-full bg-blue-600 dark:bg-blue-500" style={{ width: `${pct}%` }} />
+        <div className="h-3 overflow-hidden rounded-full bg-track">
+          <div className="h-full rounded-full bg-accent-bg" style={{ width: `${pct}%` }} />
         </div>
       </div>
-      <p className="mt-3 text-[15px]"><strong className="text-[22px] font-bold">{pct}%</strong> 읽음</p>
+      <p className="mt-3"><strong className="text-xl font-bold">{pct}%</strong> 읽음</p>
     </>
   )
 }
 
 export default function UiLab() {
   return (
-    <section id="ui-lab" aria-labelledby="lab-title" className="border-y border-gray-200 bg-gray-50 py-20 lg:py-[120px] dark:border-slate-800 dark:bg-slate-900">
+    <section id="ui-lab" aria-labelledby="lab-title" className="border-y border-border bg-muted py-20 lg:py-30">
       <div className={container}>
         <Reveal>
           <h2 id="lab-title" className={h2}>UI Lab</h2>
-          <p className="mt-3 text-gray-600 dark:text-slate-400">이 페이지 안에서 실제로 동작하는 컴포넌트입니다. 키보드로도 조작해 보세요.</p>
+          <p className="mt-3 text-secondary">이 페이지 안에서 실제로 동작하는 컴포넌트입니다. 키보드로도 조작해 보세요.</p>
         </Reveal>
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
           <Reveal as="article" className={card}>
