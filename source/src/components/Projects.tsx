@@ -30,6 +30,8 @@ function Thumb({ p }: { p: Project }) {
             />
           ))}
         </div>
+      ) : t.type === 'cover' ? (
+        <img src={t.src} alt={t.alt} width={960} height={600} loading="lazy" className="h-full w-full object-cover" />
       ) : (
         <div className="flex h-full flex-col justify-center px-8" aria-hidden="true">
           <p className="text-sm font-medium text-secondary">{t.caption}</p>

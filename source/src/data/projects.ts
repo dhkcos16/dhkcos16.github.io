@@ -17,6 +17,7 @@ export interface Project {
   stack: string[]
   thumbnail:
     | { type: 'images'; images: { src: string; alt: string }[]; tone: string }
+    | { type: 'cover'; src: string; alt: string; tone: string }
     | { type: 'label'; label: string; caption: string; tone: string }
   links: { demo?: string; github?: string }
   /** 아직 제작 중인 데모 */
@@ -104,19 +105,19 @@ export const projects: Project[] = [
     period: '2026.12',
     stack: ['HTML5', 'CSS3', 'JavaScript', 'GSAP'],
     thumbnail: {
-      type: 'label',
+      type: 'cover',
       tone: 'bg-yellow-subtle',
-      label: '겨울 보습 기획전',
-      caption: 'WINTER MOISTURE WEEK',
+      src: 'img/promo-cover.webp',
+      alt: '김 서린 창에 손글씨로 겨울 피부엔 유자 한 겹이라고 쓴 기획전 첫 화면',
     },
     links: { demo: 'demos/promo/index.html' },
-    lighthouse: { performance: 99, accessibility: 100, bestPractices: 96, seo: 100 },
+    lighthouse: { performance: 99, accessibility: 100, bestPractices: 100, seo: 100 },
     overview:
       '가상 스킨케어 브랜드의 겨울 기획전 페이지입니다. 자사몰 프로모션 페이지를 순수 HTML·CSS·JS로 가볍고 빠르게 만드는 과정을 보여줍니다. 실제 브랜드의 로고나 제품 이미지는 사용하지 않습니다.',
     points: [
-      '360~1440px 반응형, 쿠폰 코드 복사·카운트다운·상품 분류 필터 모듈화',
-      'GSAP 스크롤 연출과 prefers-reduced-motion 대응',
-      '이미지 없이 CSS로 그린 제품 일러스트, GSAP 로컬 번들로 외부 의존 최소화',
+      '캔버스로 그린 김 서린 창: 마우스나 손가락으로 문지르면 뒤쪽 제품이 보이는 첫 화면',
+      '이미지 48장을 스크롤에 맞춰 넘기는 크림 구간(GSAP ScrollTrigger), prefers-reduced-motion 대응',
+      '담은 금액에 따라 쿠폰과 배송비가 바뀌는 장바구니, 360~1440px 반응형, 한글 폰트 서브셋 48KB',
     ],
   },
   {
