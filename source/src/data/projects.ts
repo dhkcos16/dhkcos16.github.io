@@ -96,30 +96,6 @@ export const projects: Project[] = [
     },
   },
   {
-    id: 'promo',
-    title: '뷰티 브랜드 프로모션 랜딩',
-    summary: '가상 스킨케어 브랜드의 시즌 기획전 반응형 랜딩 페이지',
-    category: '반응형',
-    contribution: '기여도 100%',
-    period: '2026.12',
-    stack: ['HTML5', 'CSS3', 'JavaScript', 'GSAP'],
-    thumbnail: {
-      type: 'label',
-      tone: 'bg-yellow-subtle',
-      label: '겨울 보습 기획전',
-      caption: 'WINTER MOISTURE WEEK',
-    },
-    links: { demo: 'demos/promo/index.html' },
-    lighthouse: { performance: 99, accessibility: 100, bestPractices: 96, seo: 100 },
-    overview:
-      '가상 스킨케어 브랜드의 겨울 기획전 페이지입니다. 자사몰 프로모션 페이지를 순수 HTML·CSS·JS로 가볍고 빠르게 만드는 과정을 보여줍니다. 실제 브랜드의 로고나 제품 이미지는 사용하지 않습니다.',
-    points: [
-      '360~1440px 반응형, 쿠폰 코드 복사·카운트다운·상품 분류 필터 모듈화',
-      'GSAP 스크롤 연출과 prefers-reduced-motion 대응',
-      '이미지 없이 CSS로 그린 제품 일러스트, GSAP 로컬 번들로 외부 의존 최소화',
-    ],
-  },
-  {
     id: 'milkt',
     title: '밀크T 브랜드웹·태블릿 퍼블리싱',
     summary: '천재교과서 밀크T초등·밀크T글로벌 PC·태블릿·모바일 적응형 퍼블리싱',
@@ -147,25 +123,5 @@ export const projects: Project[] = [
       problem: '여러 개편·이벤트 화면을 오픈일보다 미리 퍼블리싱해 두어야 했는데, SVN 트렁크 하나에서 작업하다 보니 아직 오픈 전인 화면이 운영 배포에 섞여 나가거나, 이를 피하려고 커밋을 미루면서 작업이 쌓이는 문제가 있었습니다.',
       solution: '오픈 일정 단위로 브랜치를 나누는 전략을 세웠습니다. 트렁크는 운영 기준으로 유지하고, 오픈 예정 화면은 일정별 브랜치에서 미리 퍼블리싱·검수한 뒤 오픈일에 맞춰 트렁크로 머지했습니다. 덕분에 선작업한 화면을 원하는 날짜에 정확히 오픈하고, 운영 중 긴급 수정도 트렁크에서 따로 반영할 수 있었습니다.',
     },
-  },
-  {
-    id: 'cafe24',
-    title: '카페24 반응형 쇼핑몰 스킨',
-    summary: '스마트디자인 스킨을 반응형으로 커스터마이징한 쇼핑몰',
-    category: '반응형',
-    contribution: '기여도 100%',
-    period: '2026.12',
-    stack: ['카페24', 'HTML5', 'CSS3', 'JavaScript'],
-    thumbnail: {
-      type: 'label',
-      tone: 'bg-teal-subtle',
-      label: '카페24 스킨',
-      caption: '메인 · 상품 목록 · 상품 상세',
-    },
-    links: {},
-    inProgress: true,
-    overview:
-      '카페24 무료 쇼핑몰에 스마트디자인 스킨을 반응형으로 커스터마이징했습니다. 실제 쇼핑몰 주소에서 메인, 상품 목록, 상품 상세를 확인할 수 있습니다.',
-    points: ['스마트디자인 모듈 구조를 유지한 채 레이아웃 개편', '공통 CSS 정리로 코드 품질과 유지보수성 개선'],
   },
 ]

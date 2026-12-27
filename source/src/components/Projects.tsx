@@ -66,7 +66,7 @@ export default function Projects() {
         <Reveal className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <h2 id="projects-title" className={h2}>Projects</h2>
-            <p className="mt-3 text-secondary">직접 출시한 앱 2개, 이커머스 퍼블리싱 데모 2개, 천재교과서 실무 프로젝트입니다.</p>
+            <p className="mt-3 text-secondary">직접 출시한 앱 2개와 천재교과서 실무 프로젝트입니다.</p>
           </div>
           <ToggleButtonGroup
             label="프로젝트 분류 필터"
@@ -79,7 +79,7 @@ export default function Projects() {
           </ToggleButtonGroup>
         </Reveal>
         <p className="sr-only" aria-live="polite">{`${filter} 프로젝트 ${list.length}개`}</p>
-        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {list.map((p, i) => (
             <Reveal as="article" key={p.id} delay={i * 60} className="flex flex-col overflow-hidden rounded-lg border border-border bg-card">
               <Thumb p={p} />

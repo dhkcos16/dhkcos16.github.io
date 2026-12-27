@@ -13,7 +13,6 @@ https://dhkcos16.github.io
 ## 구성
 
 - `source/` React 사이트 소스 (Vite 프로젝트)
-- `source/public/demos/promo/` 가상 뷰티 브랜드 프로모션 랜딩 데모 (HTML/CSS/JS + GSAP)
 - 저장소 루트: 빌드 결과물 (GitHub Pages가 그대로 배포)
 
 ## 실행

@@ -1,6 +1,6 @@
 import { Button } from '@astryxdesign/core/Button'
 import { Icon } from '@astryxdesign/core/Icon'
-import { ArrowRight, Download } from '../icons'
+import { ArrowRight } from '../icons'
 import { container } from './ui'
 
 const stats = [
@@ -25,7 +25,6 @@ export default function Hero() {
         </p>
         <div className="mt-10 flex flex-wrap gap-3">
           <Button href="#projects" label="프로젝트 보기" variant="primary" size="lg" endContent={<Icon icon={ArrowRight} />} />
-          <Button href="resume.pdf" label="이력서 다운로드" size="lg" endContent={<Icon icon={Download} />} />
         </div>
         <ul aria-label="주요 성과" className="mt-16 grid grid-cols-2 gap-x-4 border-t border-border lg:grid-cols-4">
           {stats.map((s) => (
